@@ -1,0 +1,96 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+{% block title %}Tickets{% endblock %}
+{% block page_key %}tickets{% endblock %}
+{% block heading %}<span id="pageHeading">Tickets</span>{% endblock %}
+
+{% block topbar_actions %}
+<button class="btn btn-primary d-none" id="newTicketBtn"><i class="bi bi-plus-lg me-1"></i><span class="d-none d-sm-inline">New ticket</span></button>
+{% endblock %}
+
+{% block content %}
+<div class="hd-card fade-in">
+    <div class="hd-card-header flex-column align-items-stretch">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2" id="viewTabsRow">
+            <ul class="nav nav-tabs-soft nav border-0 d-none" id="viewTabs">
+                <li class="nav-item"><button class="nav-link active" data-view="active"><i class="bi bi-ticket-detailed me-1"></i>Active</button></li>
+                <li class="nav-item"><button class="nav-link" data-view="archived"><i class="bi bi-archive me-1"></i>Archived</button></li>
+            </ul>
+            <div class="text-muted small ms-auto" id="resultCount"></div>
+        </div>
+        <div class="filter-bar" id="filterBar">
+            <div class="input-icon"><i class="bi bi-search"></i><input type="search" id="fSearch" class="form-control" placeholder="Search by title or description…"></div>
+            <select id="fStatus" class="form-select"><option value="">All statuses</option>
+                <option value="OPEN">Open</option><option value="IN_PROGRESS">In Progress</option><option value="RESOLVED">Resolved</option><option value="CLOSED">Closed</option></select>
+            <select id="fPriority" class="form-select"><option value="">All priorities</option>
+                <option value="LOW">Low</option><option value="MEDIUM">Medium</option><option value="HIGH">High</option><option value="URGENT">Urgent</option></select>
+            <select id="fCategory" class="form-select"><option value="">All categories</option></select>
+            <select id="fOrder" class="form-select"><option value="-created_at">Newest first</option><option value="created_at">Oldest first</option>
+                <option value="-updated_at">Recently updated</option></select>
+            <button class="btn btn-light" id="fReset" title="Reset filters"><i class="bi bi-arrow-counterclockwise"></i></button>
+        </div>
+        <div class="alert alert-secondary py-2 mb-0 small d-none" id="archivedNote"><i class="bi bi-info-circle me-1"></i>Archived tickets are hidden from agents and customers. Open a ticket to restore it.</div>
+    </div>
+    <div id="ticketBody"></div>
+    <div id="ticketPager" class="border-top"></div>
+</div>
+{% endblock %}
+
+{% block modals %}
+<!-- Create ticket -->
+<div class="modal fade" id="createModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+    <form class="modal-content" id="createForm" novalidate>
+      <div class="modal-header"><div><h5 class="modal-title">Create a new ticket</h5><small class="text-muted">Tell us what you need help with – we'll get back to you shortly.</small></div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="alert alert-danger d-none" id="createError"></div>
+        <div class="mb-3"><label class="form-label" for="cTitle">Title <span class="text-danger">*</span></label>
+          <input id="cTitle" name="title" class="form-control" maxlength="200" placeholder="Short summary of the issue" required>
+          <div class="invalid-feedback"></div></div>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6"><label class="form-label" for="cCategory">Category <span class="text-danger">*</span></label>
+            <select id="cCategory" name="category" class="form-select" required><option value="">Select a category…</option></select><div class="invalid-feedback"></div></div>
+          <div class="col-md-6"><label class="form-label" for="cPriority">Priority</label>
+            <select id="cPriority" name="priority" class="form-select"><option value="LOW">Low</option><option value="MEDIUM" selected>Medium</option><option value="HIGH">High</option><option value="URGENT">Urgent</option></select><div class="invalid-feedback"></div></div>
+        </div>
+        <div class="mb-3"><label class="form-label" for="cDesc">Description <span class="text-danger">*</span></label>
+          <textarea id="cDesc" name="description" class="form-control" rows="5" placeholder="Describe the problem in detail. Include steps to reproduce, error messages, etc." required></textarea><div class="invalid-feedback"></div></div>
+        <label class="form-label">Attachments <span class="text-muted fw-normal">(optional · PDF, PNG, JPG, DOC, DOCX, TXT · max 5 MB each)</span></label>
+        <div class="dropzone" id="createDrop"><i class="bi bi-cloud-arrow-up"></i><div><b>Click to upload</b> or drag &amp; drop files here</div></div>
+        <input type="file" id="createFiles" class="d-none" multiple accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.txt">
+        <div id="createFileList"></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="createSubmit"><i class="bi bi-send me-1"></i>Submit ticket</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- Ticket detail -->
+<div class="modal fade" id="ticketModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header align-items-start">
+        <div class="pe-3"><div class="d-flex flex-wrap align-items-center gap-2 mb-1" id="dBadges"></div><h5 class="modal-title" id="dTitle"></h5><small class="text-muted" id="dSub"></small></div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0">
+        <ul class="nav nav-tabs-soft px-3 pt-2" role="tablist">
+          <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabOverview" type="button"><i class="bi bi-card-text me-1"></i>Overview</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabActivity" type="button"><i class="bi bi-clock-history me-1"></i>Activity</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabFiles" type="button"><i class="bi bi-paperclip me-1"></i>Attachments <span class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill" id="fileCount"></span></button></li>
+        </ul>
+        <div class="tab-content p-4">
+          <div class="tab-pane fade show active" id="tabOverview"></div>
+          <div class="tab-pane fade" id="tabActivity"></div>
+          <div class="tab-pane fade" id="tabFiles"></div>
+        </div>
+      </div>
+      <div class="modal-footer justify-content-between" id="dFooter"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'frontend/js/tickets.js' %}"></script>{% endblock %}

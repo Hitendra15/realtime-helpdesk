@@ -1,0 +1,64 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in · Real-Time Helpdesk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'frontend/css/style.css' %}">
+</head>
+<body>
+<div class="auth-wrap">
+    <section class="auth-hero">
+        <div class="sidebar-brand p-0"><span class="brand-mark"><i class="bi bi-headset"></i></span><span>Helpdesk</span></div>
+        <div>
+            <h1 class="mb-3">Support that feels instant.</h1>
+            <p class="lead mb-5">Raise tickets, chat with your support team in real time and track every update from one place.</p>
+            <div class="hero-feature"><div class="f-ic"><i class="bi bi-lightning-charge-fill"></i></div><div><strong>Real-time conversations</strong><span>Live chat with read receipts on every ticket.</span></div></div>
+            <div class="hero-feature"><div class="f-ic"><i class="bi bi-bell-fill"></i></div><div><strong>Instant notifications</strong><span>Know the moment a ticket is assigned or updated.</span></div></div>
+            <div class="hero-feature"><div class="f-ic"><i class="bi bi-shield-lock-fill"></i></div><div><strong>Secure by design</strong><span>JWT authentication with role-based access control.</span></div></div>
+        </div>
+        <small class="text-white-50">&copy; <span id="yr"></span> Real-Time Helpdesk</small>
+    </section>
+
+    <section class="auth-form-side">
+        <div class="auth-card fade-in">
+            <div class="d-lg-none text-center mb-4"><span class="brand-mark mx-auto mb-2" style="width:48px;height:48px;font-size:1.4rem"><i class="bi bi-headset"></i></span></div>
+            <h2 class="mb-1">Welcome back</h2>
+            <p class="text-muted mb-4">Sign in to your helpdesk account to continue.</p>
+
+            <div class="alert alert-danger d-none align-items-center gap-2 py-2" id="errorBox" role="alert">
+                <i class="bi bi-exclamation-circle-fill"></i><span id="errorMessage"></span>
+            </div>
+
+            <form id="loginForm" novalidate>
+                <div class="mb-3">
+                    <label class="form-label" for="username">Username</label>
+                    <div class="input-icon"><i class="bi bi-person"></i>
+                        <input type="text" id="username" class="form-control" placeholder="Enter your username" autocomplete="username" autofocus required>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="input-icon"><i class="bi bi-lock"></i>
+                        <input type="password" id="password" class="form-control pe-5" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" id="togglePw" class="btn btn-link position-absolute top-50 end-0 translate-middle-y text-secondary" tabindex="-1" aria-label="Show password"><i class="bi bi-eye"></i></button>
+                    </div>
+                </div>
+                <button type="submit" id="loginButton" class="btn btn-primary w-100 py-2">Sign in</button>
+            </form>
+            <p class="text-center text-muted small mt-4 mb-0">Trouble signing in? Contact your administrator.</p>
+        </div>
+    </section>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'frontend/js/api.js' %}"></script>
+<script src="{% static 'frontend/js/main.js' %}"></script>
+</body>
+</html>

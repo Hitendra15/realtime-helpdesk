@@ -1,0 +1,51 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+{% block title %}Dashboard{% endblock %}
+{% block page_key %}dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="welcome-banner mb-4 fade-in">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 position-relative" style="z-index:1">
+        <div>
+            <h3 id="welcomeTitle">Welcome back</h3>
+            <p id="welcomeSub"></p>
+        </div>
+        <div id="heroActions"></div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4" id="statCards">
+    {% for i in "1234" %}<div class="col-6 col-xl-3"><div class="hd-card stat-card"><div class="skeleton" style="height:48px;width:100%"></div></div></div>{% endfor %}
+</div>
+
+<div class="row g-4">
+    <div class="col-xl-8">
+        <div class="hd-card mb-4">
+            <div class="hd-card-header">
+                <h5>Recent tickets</h5>
+                <a href="/tickets/" class="btn btn-soft btn-sm">View all <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+            <div id="recentTickets"><div class="sk-row skeleton"></div><div class="sk-row skeleton"></div><div class="sk-row skeleton"></div></div>
+        </div>
+    </div>
+    <div class="col-xl-4">
+        <div class="hd-card mb-4">
+            <div class="hd-card-header"><h5>Tickets by status</h5></div>
+            <div class="hd-card-body">
+                <div class="chart-box"><canvas id="statusChart"></canvas></div>
+                <div id="statusLegend" class="d-flex flex-wrap justify-content-center gap-3 mt-3 small"></div>
+            </div>
+        </div>
+        <div class="hd-card mb-4">
+            <div class="hd-card-header"><h5>By priority</h5></div>
+            <div class="hd-card-body" id="priorityBars"><div class="skeleton" style="height:110px"></div></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="{% static 'frontend/js/dashboard.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+{% block title %}Notifications{% endblock %}
+{% block page_key %}notifications{% endblock %}
+{% block heading %}Notifications{% endblock %}
+
+{% block content %}
+<div class="hd-card fade-in mx-auto" style="max-width:860px">
+    <div class="hd-card-header">
+        <ul class="nav nav-tabs-soft border-0" id="notifTabs">
+            <li class="nav-item"><button class="nav-link active" data-filter="">All</button></li>
+            <li class="nav-item"><button class="nav-link" data-filter="true">Unread <span class="badge rounded-pill bg-danger d-none" id="unreadBadge"></span></button></li>
+        </ul>
+        <button class="btn btn-soft btn-sm" id="pageMarkAll"><i class="bi bi-check2-all me-1"></i>Mark all as read</button>
+    </div>
+    <div id="notifPageList"></div>
+    <div id="notifPager" class="border-top"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'frontend/js/notifications.js' %}"></script>{% endblock %}

@@ -1,0 +1,79 @@
+
+from django.urls import path
+from .views import (
+    CategoryListAPIView,
+    TicketListCreateAPIView,
+    TicketDetailAPIView,
+    TicketAssignAPIView,
+    TicketStatusAPIView,
+    TicketActivityListAPIView,
+    TicketArchiveAPIView,
+    TicketRestoreAPIView,
+    ArchivedTicketListAPIView,
+    TicketAttachmentUploadAPIView,
+    TicketAttachmentListAPIView,
+    TicketAttachmentDownloadAPIView
+)
+
+urlpatterns = [
+    path(
+        'categories/',
+        CategoryListAPIView.as_view(),
+        name='category-list'
+    ),
+    path(
+        'tickets/',
+        TicketListCreateAPIView.as_view(),
+        name='ticket-list-create'
+    ),
+    path(
+        'tickets/<int:pk>/',
+        TicketDetailAPIView.as_view(),
+        name='ticket-detail'
+    ),
+    path(
+        'tickets/<int:pk>/assign/',
+        TicketAssignAPIView.as_view(),
+        name='ticket-assign'
+    ),
+    path(
+        'tickets/<int:pk>/status/',
+        TicketStatusAPIView.as_view(),
+        name='ticket-status'
+    ),
+    path(
+        'tickets/<int:ticket_id>/activities/',
+        TicketActivityListAPIView.as_view(),
+        name='ticket-activities'
+    ),
+    path(
+        'tickets/<int:pk>/archive/',
+        TicketArchiveAPIView.as_view(),
+        name='ticket-archive'
+    ),
+    path(
+        'tickets/<int:pk>/restore/',
+        TicketRestoreAPIView.as_view(),
+        name='ticket-restore'
+    ),
+    path(
+        'tickets/archived/',
+        ArchivedTicketListAPIView.as_view(),
+        name='archived-tickets'
+    ),
+    path(
+        'tickets/<int:ticket_id>/attachments/',
+        TicketAttachmentUploadAPIView.as_view(),
+        name='ticket-attachment-upload'
+    ),
+    path(
+        'tickets/<int:ticket_id>/attachments/list/',
+        TicketAttachmentListAPIView.as_view(),
+        name='ticket-attachment-list'
+    ),
+    path(
+        'attachments/<int:attachment_id>/download/',
+        TicketAttachmentDownloadAPIView.as_view(),
+        name='ticket-attachment-download'
+    ),
+]

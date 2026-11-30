@@ -1,0 +1,45 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+{% block title %}Conversations{% endblock %}
+{% block page_key %}chat{% endblock %}
+{% block heading %}Conversations{% endblock %}
+
+{% block content %}
+<div class="hd-card chat-shell fade-in" id="chatShell">
+    <!-- conversation list -->
+    <section class="chat-list">
+        <div class="p-3 border-bottom">
+            <div class="input-icon"><i class="bi bi-search"></i><input type="search" id="convSearch" class="form-control" placeholder="Search conversations…"></div>
+        </div>
+        <div class="chat-list-scroll" id="convList"><div class="sk-row skeleton"></div><div class="sk-row skeleton"></div><div class="sk-row skeleton"></div></div>
+    </section>
+
+    <!-- active conversation -->
+    <section class="chat-pane">
+        <div class="chat-placeholder" id="chatPlaceholder">
+            <i class="bi bi-chat-square-text"></i>
+            <h5 class="mt-3">Select a conversation</h5>
+            <p class="mb-0">Choose a ticket conversation from the list to start chatting.</p>
+        </div>
+        <div class="d-none flex-column h-100" id="chatActive" style="min-height:0">
+            <div class="chat-head">
+                <button class="btn btn-light btn-icon d-lg-none" id="chatBack" aria-label="Back"><i class="bi bi-arrow-left"></i></button>
+                <div id="chatAvatar"></div>
+                <div class="flex-grow-1 min-w-0">
+                    <div class="fw-semibold truncate-1" id="chatTitle"></div>
+                    <small class="text-muted d-flex align-items-center gap-2"><span class="conn-dot" id="connDot"></span><span id="connText">Connecting…</span><span class="text-muted">·</span><span id="chatPeople" class="truncate-1"></span></small>
+                </div>
+                <a href="#" class="btn btn-soft btn-sm" id="chatTicketLink"><i class="bi bi-ticket-detailed me-1"></i><span class="d-none d-sm-inline">View ticket</span></a>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="px-3 py-2 bg-light border-top small text-muted d-none" id="chatNotice"></div>
+            <form class="chat-compose" id="chatForm">
+                <textarea id="chatInput" class="form-control" rows="1" placeholder="Type your message…  (Enter to send, Shift+Enter for a new line)" maxlength="5000"></textarea>
+                <button type="submit" class="btn btn-primary btn-icon" id="chatSend" style="width:44px;height:44px" disabled aria-label="Send"><i class="bi bi-send-fill"></i></button>
+            </form>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'frontend/js/chat.js' %}"></script>{% endblock %}
